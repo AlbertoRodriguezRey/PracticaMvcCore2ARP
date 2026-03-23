@@ -1,0 +1,30 @@
+﻿@{
+    string nombre = Context.User.FindFirst(ClaimTypes.Name).Value;
+    string apellido = Context.User.FindFirst("Apellido").Value;
+    string email = Context.User.FindFirst(ClaimTypes.Email).Value;
+    string foto = Context.User.FindFirst(ClaimTypes.Locality).Value;
+}
+
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-12 col-md-8 col-lg-5">
+
+        <div class="card shadow-sm border-0 rounded-4 text-center p-4">
+            <div class="card-body">
+
+                <div class="mb-4">
+                    <img src="~/images/@foto" class="rounded-circle img-thumbnail shadow-sm" style="width: 150px; height: 150px; object-fit: cover;" alt="Foto de perfil" />
+                </div>
+
+                <h2 class="card-title fw-bold text-dark mb-1">
+                    @nombre @apellido
+                </h2>
+
+                <p class="text-muted fs-5 mb-0">
+                    @email
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,22 @@
+﻿@model List<Generos>
+
+<div class="dropdown my-3">
+    <button class="btn btn-primary dropdown-toggle shadow-sm text-white rounded-pill px-4 fw-semibold" type="button" id="dropdownbtn" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-bookmark-star me-1"></i> Géneros
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2 animate__animated animate__fadeIn" aria-labelledby="dropdownbtn" style="min-width: 220px;">
+
+        <li><h6 class="dropdown-header text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Categorías</h6></li>
+
+        @foreach (Generos g in Model)
+        {
+            <li>
+                <a asp-controller="Libros" asp-action="Index" asp-route-idcategoria="@g.IdGenero" class="dropdown-item d-flex align-items-center gap-2 rounded-3 py-2 fw-medium">
+                    <i class="bi bi-book text-primary opacity-75"></i>
+                    <span>@g.Nombre</span>
+                </a>
+            </li>
+        }
+    </ul>
+</div>

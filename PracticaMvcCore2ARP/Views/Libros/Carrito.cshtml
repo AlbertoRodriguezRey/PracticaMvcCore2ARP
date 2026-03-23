@@ -1,0 +1,62 @@
+﻿@{
+	List<Libros> carrito;
+	if (Context.Session.GetObject<List<Libros>>("CARRITO") != null)
+	{
+		carrito = Context.Session.GetObject<List<Libros>>("CARRITO");
+	}
+	else
+	{
+		carrito = new List<Libros>();
+	}
+}
+
+<div class="table-responsive shadow-sm rounded mb-4">
+	<table class="table table-hover table-striped align-middle mb-0 bg-white">
+		<thead class="table-dark">
+			<tr>
+				<th>Titulo</th>
+				<th>Autor</th>
+				<th>Editorial</th>
+				<th class="text-center">Portada</th>
+				<th>Precio</th>
+				<th class="text-center">Acción</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in carrito)
+			{
+				<tr>
+					<td class="fw-semibold">
+						@Html.DisplayFor(modelItem => item.Titulo)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Autor)
+					</td>
+					<td>
+						<span class="text-muted">@Html.DisplayFor(modelItem => item.Editorial)</span>
+					</td>
+					<td class="text-center">
+						<img src="~/images/@item.Portada" class="img-thumbnail shadow-sm" style="width:100px; height:140px; object-fit:cover;" alt="Portada" />
+					</td>
+					<td class="fw-bold text-success">
+						@Html.DisplayFor(modelItem => item.Precio)
+					</td>
+					<td class="text-center">
+						<a asp-controller="Libros" asp-action="EliminarCarrito" asp-route-id="@item.IdLibro" class="btn btn-outline-danger btn-sm">
+							Eliminar
+						</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>
+
+@if (carrito.Count() != 0)
+{
+	<div class="d-flex justify-content-end mt-3">
+		<a asp-controller="Libros" asp-action="Comprar" class="btn btn-success btn-lg shadow-sm px-5">
+			Hacer pedido
+		</a>
+	</div>
+}

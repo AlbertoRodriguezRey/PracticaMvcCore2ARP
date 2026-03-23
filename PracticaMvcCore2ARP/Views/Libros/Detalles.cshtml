@@ -1,0 +1,75 @@
+﻿@model Libros
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<div class="mt-4 mb-3">
+    <h2 class="fw-bold text-dark">Detalles del Libro</h2>
+</div>
+
+<div class="card shadow-sm border-0 rounded mb-4">
+    <div class="card-body p-4 p-md-5">
+        <h4 class="text-secondary border-bottom pb-2 mb-4">Información General</h4>
+
+        <dl class="row align-items-center mb-0">
+            <dt class="col-sm-3 text-muted fw-normal py-2">
+                @Html.DisplayNameFor(model => model.IdLibro)
+            </dt>
+            <dd class="col-sm-9 fw-semibold py-2 mb-0">
+                @Html.DisplayFor(model => model.IdLibro)
+            </dd>
+
+            <dt class="col-sm-3 text-muted fw-normal py-2 bg-light rounded-start">
+                @Html.DisplayNameFor(model => model.Titulo)
+            </dt>
+            <dd class="col-sm-9 fw-semibold text-dark fs-5 py-2 bg-light rounded-end mb-0">
+                @Html.DisplayFor(model => model.Titulo)
+            </dd>
+
+            <dt class="col-sm-3 text-muted fw-normal py-2">
+                @Html.DisplayNameFor(model => model.Autor)
+            </dt>
+            <dd class="col-sm-9 py-2 mb-0">
+                @Html.DisplayFor(model => model.Autor)
+            </dd>
+
+            <dt class="col-sm-3 text-muted fw-normal py-2 bg-light rounded-start">
+                @Html.DisplayNameFor(model => model.Editorial)
+            </dt>
+            <dd class="col-sm-9 py-2 bg-light rounded-end mb-0">
+                @Html.DisplayFor(model => model.Editorial)
+            </dd>
+
+            <dt class="col-sm-3 text-muted fw-normal py-3 align-self-start">
+                @Html.DisplayNameFor(model => model.Portada)
+            </dt>
+            <dd class="col-sm-9 py-3 mb-0">
+                <img src="~/images/@Model.Portada" class="img-thumbnail shadow-sm rounded" style="width: 200px; height: 280px; object-fit: cover;" alt="Portada del libro" />
+            </dd>
+
+            <dt class="col-sm-3 text-muted fw-normal py-2 bg-light rounded-start align-self-start">
+                @Html.DisplayNameFor(model => model.Resumen)
+            </dt>
+            <dd class="col-sm-9 py-2 bg-light rounded-end mb-0" style="text-align: justify;">
+                @Html.DisplayFor(model => model.Resumen)
+            </dd>
+
+            <dt class="col-sm-3 text-muted fw-normal py-2 align-self-center">
+                @Html.DisplayNameFor(model => model.Precio)
+            </dt>
+            <dd class="col-sm-9 fw-bold text-success fs-4 py-2 mb-0">
+                @Html.DisplayFor(model => model.Precio)
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-3 mb-5 mt-3">
+    <a asp-controller="Libros" asp-action="AñadirCarrito" asp-route-idlibro="@Model.IdLibro" class="btn btn-warning btn-lg shadow-sm fw-semibold px-4 rounded-pill">
+        Añadir al Carrito
+    </a>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-lg shadow-sm px-4 rounded-pill">
+        Volver a la lista
+    </a>
+</div>

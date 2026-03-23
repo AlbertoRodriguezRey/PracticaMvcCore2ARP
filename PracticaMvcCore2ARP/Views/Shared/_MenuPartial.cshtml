@@ -1,0 +1,38 @@
+﻿@{
+	string session = null;
+	if (Context.User.FindFirst(ClaimTypes.NameIdentifier) != null)
+	{
+		session = Context.User.FindFirst(ClaimTypes.NameIdentifier).Value;
+
+	}
+	string foto = "";
+	string nombre = "";
+	if (Context.User.FindFirst(ClaimTypes.Locality) != null)
+	{
+		foto = Context.User.FindFirst(ClaimTypes.Locality).Value;
+		nombre = Context.User.FindFirst(ClaimTypes.Name).Value;
+	}
+}
+
+@if (session == null)
+{
+	<li class="nav-item d-flex align-items-center ms-lg-3">
+		<a class="btn btn-info text-white rounded-pill px-4 shadow-sm fw-semibold my-1" asp-area="" asp-controller="Libros" asp-action="Perfil">
+			Login
+		</a>
+	</li>
+}
+else
+{
+	<li class="nav-item d-flex align-items-center ms-lg-3 my-1">
+		<a class="nav-link text-dark d-flex align-items-center gap-2 p-1 pe-3 bg-light rounded-pill border shadow-sm" asp-area="" asp-controller="Libros" asp-action="Perfil">
+			<img src="~/images/@foto" class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;" alt="Foto de @nombre" />
+			<span class="fw-semibold">@nombre</span>
+		</a>
+	</li>
+	<li class="nav-item d-flex align-items-center ms-lg-2 my-1">
+		<a class="btn btn-outline-danger btn-sm rounded-pill px-3 shadow-sm" asp-area="" asp-controller="Managed" asp-action="Logout">
+			Log out
+		</a>
+	</li>
+}
